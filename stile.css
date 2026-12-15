@@ -53,3 +53,9 @@ footer{background:#1b1930;color:white;padding:50px 0}.feet{align-items:flex-star
 .index .paths .caption{min-width:0;padding:clamp(24px,3vw,42px)}
 .index .paths .caption h2{font-size:clamp(1.9rem,3.2vw,3rem)}
 @media(max-width:740px){.index .paths .path{grid-template-columns:minmax(0,1fr);min-height:0}.index .paths .path figure{min-height:0;height:clamp(180px,50vw,290px)}.index .paths .caption{padding:21px}.index .paths .caption h2{font-size:clamp(1.7rem,6vw,2.4rem)}.index .hero,.index .split{grid-template-columns:minmax(0,1fr)}.index .hero h1{font-size:clamp(2.7rem,12.5vw,5rem)}}
+
+/* Homepage: immagini e didascalie allineate nei tre percorsi. */
+.index .paths{grid-auto-rows:1fr}
+.index .paths .path figure{min-height:0;align-self:stretch}
+.index .paths .path figcaption{position:absolute;inset:auto 0 0;width:100%;max-width:none;min-height:4.5em;margin:0;padding:10px 14px;box-sizing:border-box;border-radius:0;background:#fdfdfc;color:#292333;font-size:.82rem;line-height:1.35;align-content:center}
+@media(max-width:740px){.index .paths{grid-auto-rows:auto}.index .paths .path figure{height:clamp(200px,55vw,300px)}.index .paths .path figcaption{padding:9px 12px}}
