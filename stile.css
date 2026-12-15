@@ -13,7 +13,15 @@ h1,h2,h3{font:700 clamp(2.15rem,3.8vw,3.8rem)/1.04 var(--display);letter-spacing
 .hero{grid-template-columns:1.65fr 1fr;padding:clamp(44px,5.6vw,88px) 0;align-items:end}
 .hero h1{font-size:clamp(3.2rem,7.55vw,6.85rem);line-height:.96;letter-spacing:-.078em;margin:0;text-wrap:initial}.hero h1 em{position:relative;display:inline-block}.hero h1 em:after{content:'';position:absolute;left:1%;width:92%;height:.08em;background:#ffc838;bottom:-.04em;transform:rotate(-2deg);border-radius:50%}
 .hero p,.inside p,.lead,.reading .lead{font-size:clamp(1.24rem,1.66vw,1.55rem);line-height:1.38;letter-spacing:-.026em}.hero p{margin:0;max-width:36ch}.hero .eyebrow{margin-bottom:10px}
-.paths{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.paths{grid-template-columns:100%;gap:22px;align-items:stretch}
+.path{display:grid;grid-template-columns:minmax(260px,36%) 1fr;align-items:stretch;overflow:hidden;border-radius:20px;background:#ffe4ce}
+.p1{background:#e8e0ff}
+.p2{background:#d0f9b9}
+figure{position:relative;margin:0;min-width:0;height:100%}
+figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 49%}
+.path img{min-height:240px}
+.p1 img{object-position:center 42%}
+.p2 img{object-position:center 50%}
 .path{display:flex;flex-direction:column;overflow:hidden;border-radius:20px;background:#ffe4ce}.p1{background:#e8e0ff}figure{position:relative;margin:0;min-width:0}figure img{display:block;width:100%;object-fit:cover;object-position:50% 49%}.path img{height:clamp(200px,19vw,286px)}.p1 img{object-position:center 42%}
 figcaption{font-size:.77rem;line-height:1.35;position:absolute;bottom:10px;left:12px;padding:4px 8px;background:#fffffff2;color:#292333;border-radius:4px;max-width:calc(100% - 24px)}
 .caption{padding:clamp(23px,2.4vw,38px);display:flex;flex-direction:column;align-items:flex-start;flex:1}.caption h2{font-size:clamp(1.85rem,3.03vw,2.95rem);margin-bottom:.32em;letter-spacing:-.06em}.caption p{max-width:48ch;font-size:1.05rem}.caption p:first-of-type{font-size:1.14rem;margin-bottom:.3em;font-weight:700;letter-spacing:-.018em}.caption .cta{margin-top:auto}
