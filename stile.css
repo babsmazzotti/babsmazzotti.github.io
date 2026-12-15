@@ -43,3 +43,13 @@ footer{background:#1b1930;color:white;padding:50px 0}.feet{align-items:flex-star
 .index .p2 img{object-position:center 78%}
 .index .paths .caption h2{font-size:clamp(1.7rem,2.4vw,2.5rem)}
 @media(max-width:900px){.index .paths{grid-template-columns:minmax(0,1fr);max-width:680px;margin-inline:auto}.index .paths .caption h2{font-size:clamp(1.8rem,4vw,2.5rem)}}
+
+/* Homepage: tre percorsi orizzontali impilati, a tutta larghezza. */
+.index .paths{grid-template-columns:minmax(0,1fr);max-width:none;width:100%;margin-inline:0;gap:22px;align-items:stretch}
+.index .paths .path{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);align-items:stretch;min-height:250px}
+.index .paths .path figure{height:auto;min-height:100%;overflow:hidden;position:relative}
+.index .paths .path figure img{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:cover}
+.index .paths .p2 img{object-position:center 36%}
+.index .paths .caption{min-width:0;padding:clamp(24px,3vw,42px)}
+.index .paths .caption h2{font-size:clamp(1.9rem,3.2vw,3rem)}
+@media(max-width:740px){.index .paths .path{grid-template-columns:minmax(0,1fr);min-height:0}.index .paths .path figure{min-height:0;height:clamp(180px,50vw,290px)}.index .paths .caption{padding:21px}.index .paths .caption h2{font-size:clamp(1.7rem,6vw,2.4rem)}.index .hero,.index .split{grid-template-columns:minmax(0,1fr)}.index .hero h1{font-size:clamp(2.7rem,12.5vw,5rem)}}
