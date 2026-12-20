@@ -28,9 +28,9 @@ button,.pick{display:inline-block;border:0;border-radius:16px;background:var(--l
 </section>
 
 <section id="upload" class="page">
-<div class="hero"><div class="ey">Step 1</div><h1 style="font-size:55px">Hand over the evidence.</h1><p>Select screenshots from your photo library. The current prototype uses only the number of selected files; real AI analysis comes later.</p></div>
+<div class="hero"><div class="ey">Step 1</div><h1 style="font-size:55px">Hand over the evidence.</h1><p>Select screenshots from your photo library. The AI beta analyses a sample locally in your browser and classifies what kind of screenshots you keep.</p></div>
 <label class="upload" for="pics"><input id="pics" type="file" accept="image/*" multiple><strong>Choose screenshots</strong><span>Tap here to open your photo library</span></label>
-<div><button id="analyse" disabled>Analyse screenshots</button><button class="ghost" onclick="demo()">Use demo data</button></div><div id="count" class="small">No images selected.</div>
+<div><button id="analyse" disabled>Analyse screenshots</button><button class="ghost" onclick="demo()">Use demo data</button></div><div id="count" class="small">No images selected.</div><div id="aiStatus" class="small">AI beta: up to 12 selected screenshots are analysed locally. First use downloads the model.</div>
 </section>
 
 <section id="loading" class="page">
@@ -40,7 +40,7 @@ button,.pick{display:inline-block;border:0;border-radius:16px;background:var(--l
 <section id="results" class="page">
 <div class="hero" style="padding-bottom:15px"><div class="ey">Your 2026 Screenshot Wrapped</div><h1 style="font-size:53px">You have been documented.</h1></div>
 <div class="cards">
-<div class="card"><div><div class="ey">Evidence count</div><div id="n" class="big">1,847</div><p>screenshots. Apparently deleting things was never part of the strategy.</p></div><div class="stats"><div class="stat"><b id="hour">00:43</b><span>peak chaos hour</span></div><div class="stat"><b id="week">36</b><span>avg / week</span></div></div></div>
+<div class="card"><div><div class="ey">Evidence count</div><div id="n" class="big">1,847</div><p>screenshots. Apparently deleting things was never part of the strategy.</p></div><div class="stats"><div class="stat"><b id="hour">12</b><span>AI sample size</span></div><div class="stat"><b id="week">36%</b><span>top-category share</span></div></div></div>
 <div class="card"><div><div class="ey">Digital obsession</div><div id="obs" class="big medium">SHOPPING</div><p id="obsTxt">You saved enough things to buy to open a concept store.</p></div><div class="small">The algorithm has questions.</div></div>
 <div class="card"><div><div class="ey">Screenshot personality</div><div id="persona" class="big medium">DIGITAL ARCHAEOLOGIST</div><p id="personaTxt">You save everything because future historians will clearly need receipts.</p></div><div class="small">Confidence: disrespectfully high.</div></div>
 </div>
@@ -58,7 +58,7 @@ button,.pick{display:inline-block;border:0;border-radius:16px;background:var(--l
 
 <section id="share" class="page">
 <div class="hero"><div class="ey">Share card</div><h1 style="font-size:49px">Post the evidence.</h1></div>
-<div class="share"><div><div class="ey">MY SCREENSHOTS EXPOSED ME</div><h2 id="sPersona">DIGITAL ARCHAEOLOGIST</h2><div class="sum"><b id="sN">1,847</b> screenshots<br><span id="sObs">Main obsession: shopping</span><br><span id="sHour">Peak chaos: 00:43</span></div></div><div class="foot"><span>EXPOSED</span><span>your screenshots know too much</span></div></div>
+<div class="share"><div><div class="ey">MY SCREENSHOTS EXPOSED ME</div><h2 id="sPersona">DIGITAL ARCHAEOLOGIST</h2><div class="sum"><b id="sN">1,847</b> screenshots<br><span id="sObs">Main obsession: shopping</span><br><span id="sHour">AI sample: 12 screenshots</span></div></div><div class="foot"><span>EXPOSED</span><span>your screenshots know too much</span></div></div>
 <button onclick="copyText()">Copy share text</button><button class="ghost" onclick="go('premium')">Back</button><div id="msg" class="small"></div>
 </section>
 </main>
@@ -66,11 +66,11 @@ button,.pick{display:inline-block;border:0;border-radius:16px;background:var(--l
 var pages=['home','upload','loading','results','premium','share'],data=null,files=[];
 function go(x){pages.forEach(function(p){document.getElementById(p).classList.toggle('on',p===x)});window.scrollTo(0,0)}
 document.getElementById('pics').addEventListener('change',function(e){files=Array.from(e.target.files).slice(0,100);document.getElementById('count').textContent=files.length+' image'+(files.length===1?'':'s')+' selected.';document.getElementById('analyse').disabled=!files.length});
-document.getElementById('analyse').addEventListener('click',function(){run(make(files.length,files.reduce(function(a,f){return a+f.name.length+Math.round(f.size/10000)},0)))});
+document.getElementById('analyse').addEventListener('click',function(){if(window.realAnalyse){window.realAnalyse()}else{document.getElementById('aiStatus').textContent='AI module is still loading. Try again in a moment.'}});
 function demo(){run(make(1847,7))}
 function make(c,s){var ps=[['DIGITAL ARCHAEOLOGIST','You save everything because future historians will clearly need receipts.'],['PROFESSIONAL OVERTHINKER','Every decision has supporting documentation and at least three backup screenshots.'],['RECEIPTS KEEPER','You do not hold grudges. You hold screenshots, which is much more searchable.'],['CURATOR OF CHAOS','Your camera roll is less an archive and more an archaeological emergency.']];var os=[['SHOPPING','You saved enough things to buy to open a concept store.'],['CHAT','A surprising amount of your visual archive is other people saying things.'],['MEMES','Culture may collapse, but at least you preserved the reaction images.'],['FOOD','You appear to have been planning meals with documentary-level commitment.']];var p=ps[(c+s)%4],o=os[(c*3+s)%4];var h=String((c*7+s*3)%24).padStart(2,'0')+':'+String((c*13+17)%60).padStart(2,'0');return{count:c,persona:p[0],pc:p[1],obs:o[0],oc:o[1],hour:h,week:Math.max(3,Math.round(c/52)),buy:Math.max(18,Math.round(c*.237)),verdict:['KEEPING RECEIPTS','SAVING FOR LATER','ARCHIVING THE EVIDENCE','DIGITAL HOARDING'][c%4]}}
 function run(d){data=d;go('loading');var steps=[[20,'Counting the evidence…'],[48,'Sorting the chaos…'],[76,'Assigning an unnecessary personality…'],[100,'Preparing the case file…']];steps.forEach(function(s,i){setTimeout(function(){document.getElementById('bar').style.width=s[0]+'%';document.getElementById('loadText').textContent=s[1];if(i===3)setTimeout(showData,500)},i*650)})}
-function showData(){var q=function(x){return document.getElementById(x)};q('n').textContent=data.count.toLocaleString('en-US');q('hour').textContent=data.hour;q('week').textContent=data.week;q('obs').textContent=data.obs;q('obsTxt').textContent=data.oc;q('persona').textContent=data.persona;q('personaTxt').textContent=data.pc;q('buy').textContent=data.buy;q('verdict').textContent=data.verdict;q('sPersona').textContent=data.persona;q('sN').textContent=data.count.toLocaleString('en-US');q('sObs').textContent='Main obsession: '+data.obs.toLowerCase();q('sHour').textContent='Peak chaos: '+data.hour;go('results')}
+function showData(){var q=function(x){return document.getElementById(x)};q('n').textContent=data.count.toLocaleString('en-US');q('hour').textContent=data.hour;q('week').textContent=data.week;q('obs').textContent=data.obs;q('obsTxt').textContent=data.oc;q('persona').textContent=data.persona;q('personaTxt').textContent=data.pc;q('buy').textContent=data.buy;q('verdict').textContent=data.verdict;q('sPersona').textContent=data.persona;q('sN').textContent=data.count.toLocaleString('en-US');q('sObs').textContent='Main obsession: '+data.obs.toLowerCase();q('sHour').textContent=data.real?'AI sample: '+data.hour+' screenshots':'Peak chaos: '+data.hour;go('results')}
 function copyText(){var t='MY SCREENSHOTS EXPOSED ME\n'+data.persona+'\n'+data.count+' screenshots\nMain obsession: '+data.obs.toLowerCase()+'\nPeak chaos: '+data.hour+'\n#ExposedApp';if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){document.getElementById('msg').textContent='Copied.'})}else{document.getElementById('msg').textContent='Copy is unavailable in this browser.'}}
 </script>
-</body></html>
+<script type="module" src="./ai.js"></script>\n</body></html>
