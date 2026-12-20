@@ -73,4 +73,5 @@ function run(d){data=d;go('loading');var steps=[[20,'Counting the evidence…'],
 function showData(){var q=function(x){return document.getElementById(x)};q('n').textContent=data.count.toLocaleString('en-US');q('hour').textContent=data.hour;q('week').textContent=data.week;q('obs').textContent=data.obs;q('obsTxt').textContent=data.oc;q('persona').textContent=data.persona;q('personaTxt').textContent=data.pc;q('buy').textContent=data.buy;q('verdict').textContent=data.verdict;q('sPersona').textContent=data.persona;q('sN').textContent=data.count.toLocaleString('en-US');q('sObs').textContent='Main obsession: '+data.obs.toLowerCase();q('sHour').textContent=data.real?'AI sample: '+data.hour+' screenshots':'Peak chaos: '+data.hour;go('results')}
 function copyText(){var t='MY SCREENSHOTS EXPOSED ME\n'+data.persona+'\n'+data.count+' screenshots\nMain obsession: '+data.obs.toLowerCase()+'\nPeak chaos: '+data.hour+'\n#ExposedApp';if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){document.getElementById('msg').textContent='Copied.'})}else{document.getElementById('msg').textContent='Copy is unavailable in this browser.'}}
 </script>
-<script type="module" src="./ai.js"></script>\n</body></html>
+<script type="module" src="./ai.js"></script>
+</body></html>
