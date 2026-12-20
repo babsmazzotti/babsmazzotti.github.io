@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0d">
+<title>EXPOSED — Your Screenshot Wrapped</title>
+<style>
+:root{--bg:#0b0b0d;--panel:#17171d;--text:#f7f7f8;--muted:#aaaab4;--lime:#efff4d;--pink:#d98cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 20% 0,#24122e 0,#0b0b0d 38%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:680px;margin:auto;padding:22px 18px 70px}.top{display:flex;justify-content:space-between;align-items:center;font-weight:900;letter-spacing:.08em}.tag{background:var(--lime);color:#111;padding:6px 9px;border-radius:20px;font-size:11px}
+.page{display:none}.page.on{display:block}.hero{padding:55px 0 25px}.ey{font-size:12px;color:var(--lime);font-weight:900;letter-spacing:.14em;text-transform:uppercase}.hero h1{font-size:clamp(46px,13vw,78px);line-height:.91;letter-spacing:-.06em;margin:12px 0 18px}.hero p{color:var(--muted);font-size:18px;line-height:1.5;margin:0}
+button,.pick{display:inline-block;border:0;border-radius:16px;background:var(--lime);color:#0a0a0b;font-size:16px;font-weight:850;padding:15px 19px;margin-top:24px;cursor:pointer;text-decoration:none}.ghost{background:#24242b;color:#fff;border:1px solid #363640;margin-left:8px}button:disabled{opacity:.45}
+.upload{margin-top:20px;border:1.5px dashed #50505b;border-radius:24px;padding:35px 20px;text-align:center;background:rgba(255,255,255,.025)}.upload input{position:absolute;opacity:0;width:1px;height:1px}.upload strong{display:block;font-size:21px}.upload span{display:block;color:var(--muted);font-size:14px;margin-top:7px}.small{color:var(--muted);font-size:12px;line-height:1.5;margin-top:13px}
+.bar{height:10px;background:#23232a;border-radius:10px;overflow:hidden;margin-top:28px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),var(--pink));transition:width .5s}
+.cards{display:grid;gap:16px}.card{min-height:430px;border-radius:27px;padding:27px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#191920,#25252c);border:1px solid rgba(255,255,255,.07);overflow:hidden}.card:nth-child(1){background:linear-gradient(150deg,#23122c,#151519)}.big{font-size:clamp(52px,15vw,86px);font-weight:950;line-height:.9;letter-spacing:-.06em;margin:14px 0}.medium{font-size:clamp(39px,11vw,62px)}.card p{font-size:18px;line-height:1.4;color:#dedee5}.stats{display:flex;gap:10px}.stat{flex:1;background:rgba(255,255,255,.035);border:1px solid #33333b;border-radius:15px;padding:13px}.stat b{display:block;font-size:22px}.stat span{font-size:11px;color:var(--muted)}
+.pay{margin:20px 0;padding:25px;border-radius:23px;background:#201526;border:1px solid #3c2a45}.pay h2{font-size:29px;margin:9px 0}.price{font-size:48px;font-weight:950}.share{min-height:610px;border-radius:28px;padding:28px;background:linear-gradient(160deg,#111116,#311536 65%,#282a14);display:flex;flex-direction:column;justify-content:space-between}.share h2{font-size:52px;line-height:.92;letter-spacing:-.06em;margin:18px 0}.share .sum{font-size:22px;line-height:1.55}.foot{display:flex;justify-content:space-between;color:#c7c7ce;font-size:11px}
+@media(min-width:650px){.cards{grid-template-columns:1fr 1fr}.card{min-height:500px}}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><div>EXPOSED</div><div class="tag">PROTOTYPE</div></div>
+
+<section id="home" class="page on">
+<div class="hero"><div class="ey">Your Screenshot Wrapped</div><h1>Your screenshots know too much.</h1><p>Select some screenshots. This prototype turns them into a deliberately judgmental mini-Wrapped.</p>
+<button onclick="go('upload')">Expose me</button><div class="small">Prototype only: selected images stay in your browser and are not uploaded.</div></div>
+</section>
+
+<section id="upload" class="page">
+<div class="hero"><div class="ey">Step 1</div><h1 style="font-size:55px">Hand over the evidence.</h1><p>Select screenshots from your photo library. The current prototype uses only the number of selected files; real AI analysis comes later.</p></div>
+<label class="upload" for="pics"><input id="pics" type="file" accept="image/*" multiple><strong>Choose screenshots</strong><span>Tap here to open your photo library</span></label>
+<div><button id="analyse" disabled>Analyse screenshots</button><button class="ghost" onclick="demo()">Use demo data</button></div><div id="count" class="small">No images selected.</div>
+</section>
+
+<section id="loading" class="page">
+<div class="hero"><div class="ey">Analysing</div><h1 id="loadText" style="font-size:44px">Counting the evidence…</h1><div class="bar"><i id="bar"></i></div><div class="small" id="hint">Finding patterns you probably did not need quantified.</div></div>
+</section>
+
+<section id="results" class="page">
+<div class="hero" style="padding-bottom:15px"><div class="ey">Your 2026 Screenshot Wrapped</div><h1 style="font-size:53px">You have been documented.</h1></div>
+<div class="cards">
+<div class="card"><div><div class="ey">Evidence count</div><div id="n" class="big">1,847</div><p>screenshots. Apparently deleting things was never part of the strategy.</p></div><div class="stats"><div class="stat"><b id="hour">00:43</b><span>peak chaos hour</span></div><div class="stat"><b id="week">36</b><span>avg / week</span></div></div></div>
+<div class="card"><div><div class="ey">Digital obsession</div><div id="obs" class="big medium">SHOPPING</div><p id="obsTxt">You saved enough things to buy to open a concept store.</p></div><div class="small">The algorithm has questions.</div></div>
+<div class="card"><div><div class="ey">Screenshot personality</div><div id="persona" class="big medium">DIGITAL ARCHAEOLOGIST</div><p id="personaTxt">You save everything because future historians will clearly need receipts.</p></div><div class="small">Confidence: disrespectfully high.</div></div>
+</div>
+<div class="pay"><div class="ey">There is more. Unfortunately.</div><h2>Unlock the full Exposed.</h2><div class="price">€2.99</div><div class="small">Prototype paywall — no payment is taken.</div><button onclick="go('premium')">Unlock prototype</button></div>
+</section>
+
+<section id="premium" class="page">
+<div class="hero"><div class="ey">Unlocked</div><h1 style="font-size:52px">The full evidence file.</h1></div>
+<div class="cards">
+<div class="card"><div><div class="ey">Things you were definitely going to buy</div><div id="buy" class="big">438</div><p>Saved with conviction. Purchased with considerably less conviction.</p></div></div>
+<div class="card"><div><div class="ey">Screenshot graveyard</div><div class="big medium">87 DAYS</div><p>Your average screenshot survives longer than several celebrity relationships.</p></div></div>
+<div class="card"><div><div class="ey">Final verdict</div><div id="verdict" class="big medium">KEEPING RECEIPTS</div><p>Organised enough to preserve evidence. Chaotic enough to never find it again.</p></div></div>
+</div><button onclick="go('share')">Create share card</button><button class="ghost" onclick="location.reload()">Start over</button>
+</section>
+
+<section id="share" class="page">
+<div class="hero"><div class="ey">Share card</div><h1 style="font-size:49px">Post the evidence.</h1></div>
+<div class="share"><div><div class="ey">MY SCREENSHOTS EXPOSED ME</div><h2 id="sPersona">DIGITAL ARCHAEOLOGIST</h2><div class="sum"><b id="sN">1,847</b> screenshots<br><span id="sObs">Main obsession: shopping</span><br><span id="sHour">Peak chaos: 00:43</span></div></div><div class="foot"><span>EXPOSED</span><span>your screenshots know too much</span></div></div>
+<button onclick="copyText()">Copy share text</button><button class="ghost" onclick="go('premium')">Back</button><div id="msg" class="small"></div>
+</section>
+</main>
+<script>
+var pages=['home','upload','loading','results','premium','share'],data=null,files=[];
+function go(x){pages.forEach(function(p){document.getElementById(p).classList.toggle('on',p===x)});window.scrollTo(0,0)}
+document.getElementById('pics').addEventListener('change',function(e){files=Array.from(e.target.files).slice(0,100);document.getElementById('count').textContent=files.length+' image'+(files.length===1?'':'s')+' selected.';document.getElementById('analyse').disabled=!files.length});
+document.getElementById('analyse').addEventListener('click',function(){run(make(files.length,files.reduce(function(a,f){return a+f.name.length+Math.round(f.size/10000)},0)))});
+function demo(){run(make(1847,7))}
+function make(c,s){var ps=[['DIGITAL ARCHAEOLOGIST','You save everything because future historians will clearly need receipts.'],['PROFESSIONAL OVERTHINKER','Every decision has supporting documentation and at least three backup screenshots.'],['RECEIPTS KEEPER','You do not hold grudges. You hold screenshots, which is much more searchable.'],['CURATOR OF CHAOS','Your camera roll is less an archive and more an archaeological emergency.']];var os=[['SHOPPING','You saved enough things to buy to open a concept store.'],['CHAT','A surprising amount of your visual archive is other people saying things.'],['MEMES','Culture may collapse, but at least you preserved the reaction images.'],['FOOD','You appear to have been planning meals with documentary-level commitment.']];var p=ps[(c+s)%4],o=os[(c*3+s)%4];var h=String((c*7+s*3)%24).padStart(2,'0')+':'+String((c*13+17)%60).padStart(2,'0');return{count:c,persona:p[0],pc:p[1],obs:o[0],oc:o[1],hour:h,week:Math.max(3,Math.round(c/52)),buy:Math.max(18,Math.round(c*.237)),verdict:['KEEPING RECEIPTS','SAVING FOR LATER','ARCHIVING THE EVIDENCE','DIGITAL HOARDING'][c%4]}}
+function run(d){data=d;go('loading');var steps=[[20,'Counting the evidence…'],[48,'Sorting the chaos…'],[76,'Assigning an unnecessary personality…'],[100,'Preparing the case file…']];steps.forEach(function(s,i){setTimeout(function(){document.getElementById('bar').style.width=s[0]+'%';document.getElementById('loadText').textContent=s[1];if(i===3)setTimeout(showData,500)},i*650)})}
+function showData(){var q=function(x){return document.getElementById(x)};q('n').textContent=data.count.toLocaleString('en-US');q('hour').textContent=data.hour;q('week').textContent=data.week;q('obs').textContent=data.obs;q('obsTxt').textContent=data.oc;q('persona').textContent=data.persona;q('personaTxt').textContent=data.pc;q('buy').textContent=data.buy;q('verdict').textContent=data.verdict;q('sPersona').textContent=data.persona;q('sN').textContent=data.count.toLocaleString('en-US');q('sObs').textContent='Main obsession: '+data.obs.toLowerCase();q('sHour').textContent='Peak chaos: '+data.hour;go('results')}
+function copyText(){var t='MY SCREENSHOTS EXPOSED ME\n'+data.persona+'\n'+data.count+' screenshots\nMain obsession: '+data.obs.toLowerCase()+'\nPeak chaos: '+data.hour+'\n#ExposedApp';if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){document.getElementById('msg').textContent='Copied.'})}else{document.getElementById('msg').textContent='Copy is unavailable in this browser.'}}
+</script>
+</body></html>
