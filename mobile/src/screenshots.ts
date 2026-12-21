@@ -76,20 +76,21 @@ async function findScreenshotAlbum(): Promise<{ album: Album; title: string } | 
 }
 
 async function filenameFallback(): Promise<Asset[]> {
-  // Metadata queries are much cheaper than resolving every image URI.
-  // Limit the first MVP scan to 10,000 images; if this becomes a real
-  // edge case we can paginate in the production classifier.
-  const metadata = await new Query()
+  // Fallback only: ask for Asset objects through the documented Query API,
+  // then inspect their filenames. This is slower than album detection but
+  // avoids relying on vendor-specific folder paths or undocumented constructors.
+  const assets = await new Query()
     .eq(AssetField.MEDIA_TYPE, MediaType.IMAGE)
     .limit(10000)
     .orderBy({ key: AssetField.CREATION_TIME, ascending: true })
-    .exeForMetadata();
+    .exe();
 
-  const ids = metadata
-    .filter(item => item.filename && looksLikeScreenshotName(item.filename))
-    .map(item => item.id);
-
-  return ids.map(id => new Asset(id));
+  const matches: Asset[] = [];
+  for (const asset of assets) {
+    const filename = await asset.getFilename();
+    if (looksLikeScreenshotName(filename)) matches.push(asset);
+  }
+  return matches;
 }
 
 export async function scanScreenshotLibrary(): Promise<ScreenshotScan> {
