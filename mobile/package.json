@@ -1,0 +1,23 @@
+{
+  "name": "exposed",
+  "version": "0.1.0",
+  "private": true,
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "prebuild": "expo prebuild",
+    "doctor": "npx expo-doctor"
+  },
+  "dependencies": {
+    "expo": "^59.0.0",
+    "expo-media-library": "~59.0.3",
+    "react": "19.3.0",
+    "react-native": "0.89.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.9.0"
+  }
+}
