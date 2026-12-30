@@ -15,5 +15,6 @@ function route(){let id=location.hash.slice(1);if(!id)return;
 if(!q&&$('main .hero')){
  if(/^voce-(s)?\d+$/.test(id)||['esperienze','servizi','destinatari'].includes(id)){location.replace('organizzazioni.html#'+id);return}
  if(id==='profilo'||id==='studi'){location.replace('profilo.html'+(id==='studi'?'#studi':''));return}}
-let t=document.getElementById(id);if(!t)return;if(t.tagName==='DETAILS'){if(t.closest('.record')){area=allArea;q.value='';expanded=true;render()}t.open=true;t.querySelector('summary').focus({preventScroll:true})}t.scrollIntoView()}
+let t=document.getElementById(id);if(!t)return;if(t.closest('details')&&t.tagName!=='DETAILS'){t.closest('details').open=true}if(t.tagName==='DETAILS'){if(t.closest('.record')){area=allArea;q.value='';expanded=true;render()}t.open=true;t.querySelector('summary').focus({preventScroll:true})}t.scrollIntoView()}
 if(location.hash)requestAnimationFrame(route);addEventListener('hashchange',route);all('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(a.hash===location.hash)requestAnimationFrame(route)}))
+
